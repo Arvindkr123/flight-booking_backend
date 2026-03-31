@@ -1,11 +1,8 @@
-const express =require('express')
+const express =require('express');
+const { InfoController } = require('../../controllers');
 
 const router = express.Router()
 
-router.get("/", (req, res)=>{
-    res.send({
-        message:'Welcome to v2 '
-    })
-})
+router.get("/info", InfoController.info)
 
 module.exports = router;
