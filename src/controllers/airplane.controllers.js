@@ -1,5 +1,6 @@
 const { StatusCodes } = require("http-status-codes");
 const { AirplaneService } = require("../services");
+const { ErrorResponse, SuccessResponse } = require("../utils/common");
 
 async function createAirplane(req, res) {
     try {
@@ -9,19 +10,17 @@ async function createAirplane(req, res) {
                 capacity: req.body.capacity
             }
         );
-        return res.status(StatusCodes.CREATED).json({
-            data: airplane,
-            success: true,
-            message: "Successfully created a airplane",
-            err: {}
-        });
+        SuccessResponse.data = airplane;
+        SuccessResponse.message = "Successfully created a airplane";
+        return res.status(StatusCodes.CREATED).json(SuccessResponse);
     } catch (error) {
-        return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-            data: {},
-            success: false,
-            message: "Error creating airplane",
-            err: error
-        });
+        ErrorResponse.message = "Error creating airplane";
+        ErrorResponse.error={
+            explanation: "Error creating airplane in the database",
+            reason: error.message,
+            solution: "Please check the request body and try again"
+        }
+        return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json(ErrorResponse);
     }
 }
 

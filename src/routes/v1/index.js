@@ -1,7 +1,8 @@
 const express =require('express');
-const airplaneRoutes = require('./airplane.routes')
+const airplaneRoutes = require('./airplane.routes');
+const { AirplaneMiddlewares } = require('../../middlewares');
 const router = express.Router()
 
-router.use("/airplanes", airplaneRoutes )
+router.use("/airplanes", AirplaneMiddlewares.validateAirplane, airplaneRoutes )
 
 module.exports = router;
