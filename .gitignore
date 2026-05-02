@@ -1,3 +1,6 @@
 .env
 node_modules
 logs
+src/config/config.json
+mysql
+docker-compose.yml
